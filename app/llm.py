@@ -1,6 +1,6 @@
 """Picks the chat model from environment variables.
 
-ANTHROPIC_API_KEY -> Claude, OPENAI_API_KEY -> GPT; Anthropic wins when both are set. With neither
+ANTHROPIC_API_KEY (from .env, which overrides the shell) -> Claude, OPENAI_API_KEY -> GPT; Anthropic wins when both are set. With neither
 set, returns None and the graph runs in offline demo mode (rule-based classification, extractive
 answers), so the flow can still be shown without a key or network.
 
@@ -14,7 +14,7 @@ import os
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)  # the project's .env wins over a stale key already exported in the shell
 
 LLM_TIMEOUT_S = 8.0    # per request; keeps a demo turn under 10 s when the network is down
 LLM_MAX_RETRIES = 0    # no client retries: the graph's offline fallback is the retry

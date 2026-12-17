@@ -21,4 +21,4 @@ does about it, and where that is decided or tested.
 - For production: mask personal data before the model, keep a data processing agreement with the provider, tell the
   customer they talk to an AI (EU AI Act transparency), and keep a retention rule for conversation logs.
 
-To report a vulnerability, see [SECURITY.md](../../SECURITY.md).
+To report a vulnerability, see [SECURITY.md](https://github.com/vannifr/vireo-assist-poc/blob/main/SECURITY.md).

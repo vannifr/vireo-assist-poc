@@ -22,3 +22,4 @@ Format: [MADR](https://adr.github.io/madr/). Newest last.
 | [0016](0016-git-workflow.md) | Use trunk-based development with Conventional Commits and SemVer tags | accepted |
 | [0017](0017-prompt-injection-defence.md) | Defend against prompt injection in layers | accepted |
 | [0018](0018-no-pii-masking-in-poc.md) | Do not mask personal data in the proof of concept; warn the user | accepted |
+| [0019](0019-mkdocs-generated-site.md) | Generate the documentation site with MkDocs and mkdocstrings | accepted |

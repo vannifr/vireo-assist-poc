@@ -10,3 +10,15 @@ Organised by the four Diátaxis quadrants. Each document lives in exactly one.
 | Explanation | understand why | [Architecture](explanation/architecture.md), [Security and privacy](explanation/security-and-privacy.md), [Testing strategy](explanation/testing-strategy.md), [Decisions (ADRs)](adr/README.md) |
 
 The review that produced the current state of the code is kept in [review/](review/README.md).
+
+## Generated site
+
+The site is built from these files and the docstrings in `app/` ([ADR-0019](adr/0019-mkdocs-generated-site.md)):
+
+```bash
+pip install --require-hashes -r requirements.lock -r requirements-docs.lock
+mkdocs serve        # http://127.0.0.1:8000 with live reload
+mkdocs build --strict
+```
+
+The [code reference](reference/code.md) is generated from the docstrings.

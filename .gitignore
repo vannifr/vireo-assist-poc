@@ -8,3 +8,4 @@ __pycache__/
 data/conversations.json
 .claude/
 coverage.xml
+site/

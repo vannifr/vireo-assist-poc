@@ -1,6 +1,6 @@
 # How to rehearse the demo
 
-The scripted results of [DEMO_SCRIPT.md](../../DEMO_SCRIPT.md) are tested offline. With an LLM key the model
+The scripted results of [DEMO_SCRIPT.md](https://github.com/vannifr/vireo-assist-poc/blob/main/DEMO_SCRIPT.md) are tested offline. With an LLM key the model
 classifies, so rehearse the mode you will present in. Click through steps 1 to 8 and read "Under the hood" each time.
 
 ## 1. With your key

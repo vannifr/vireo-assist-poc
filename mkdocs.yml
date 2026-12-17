@@ -1,0 +1,70 @@
+# Documentation site generated from docs/*.md and the docstrings in app/. Build: mkdocs build --strict
+site_name: Vireo Customer Assist
+site_description: Proof of concept of a customer-service assistant with grounded answers and human handover
+repo_url: https://github.com/vannifr/vireo-assist-poc
+docs_dir: docs
+site_dir: site
+theme:
+  name: material
+  features: [navigation.sections, navigation.top, search.suggest, content.code.copy]
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            show_source: true
+            docstring_style: google
+            show_root_heading: true
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+validation:
+  links:
+    not_found: warn
+    absolute_links: warn
+    unrecognized_links: info
+nav:
+  - Home: README.md
+  - Tutorials:
+      - A first conversation: tutorials/first-conversation.md
+  - How-to:
+      - Run with an LLM key: how-to/run-with-an-llm-key.md
+      - Add a help article: how-to/add-a-help-article.md
+      - Change a business rule: how-to/change-a-business-rule.md
+      - Run the CI locally: how-to/run-ci-locally.md
+      - Rehearse the demo: how-to/rehearse-the-demo.md
+  - Reference:
+      - Configuration: reference/configuration.md
+      - Glossary: reference/glossary.md
+      - Code (generated): reference/code.md
+  - Explanation:
+      - Architecture: explanation/architecture.md
+      - Security and privacy: explanation/security-and-privacy.md
+      - Testing strategy: explanation/testing-strategy.md
+  - Decisions:
+      - Register: adr/README.md
+      - adr/0001-tfidf-retrieval.md
+      - adr/0002-sensitive-above-guardrail.md
+      - adr/0003-llm-failure-falls-back-offline.md
+      - adr/0004-dotenv-overrides-shell.md
+      - adr/0005-mit-license.md
+      - adr/0006-sonarcloud-quality-gate.md
+      - adr/0007-local-woodpecker-and-sonarqube.md
+      - adr/0008-langgraph-flow.md
+      - adr/0009-streamlit-ui.md
+      - adr/0010-provider-neutral-llm.md
+      - adr/0011-quality-toolchain.md
+      - adr/0012-hashed-lockfile.md
+      - adr/0013-scenarios-single-source.md
+      - adr/0014-json-conversation-log.md
+      - adr/0015-documentation-structure.md
+      - adr/0016-git-workflow.md
+      - adr/0017-prompt-injection-defence.md
+      - adr/0018-no-pii-masking-in-poc.md
+      - adr/0019-mkdocs-generated-site.md
+  - Review:
+      - review/README.md

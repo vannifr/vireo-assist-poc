@@ -11,6 +11,10 @@ Open work, one line per item, each with an id. Source of the items: `docs/review
 
 ## Blocked
 
+- [BL-10] Branch protection on `main` (required checks `check`, `secrets`, `docs`, `container`; no force push): GitHub refuses it for a private repository on the free plan; apply it right after the repository is made public (settings drafted in the 2026-12-17 session: `gh api -X PUT repos/vannifr/vireo-assist-poc/branches/main/protection`).
+- [BL-11] Publish the documentation site on GitHub Pages: needs a public repository.
+- [BL-12] Dependabot proposes `python:3.15-slim` for the image; the lockfile is resolved for Python 3.14, so close that pull request or regenerate the lock for 3.15 first.
+
 
 ## Planned
 

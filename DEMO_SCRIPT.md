@@ -6,7 +6,8 @@ visible on the right.
 
 The results below are what offline mode (no API key) shows; `tests/test_scenarios.py` checks them. With an LLM key
 the model classifies intent and sentiment, so a step can take a different route than scripted (step 3 and step 6
-are the sensitive ones). Rehearse with the key you will demo with, or demo offline.
+are the sensitive ones). Rehearse with the key you will demo with, or demo offline: see
+[how to rehearse the demo](docs/how-to/rehearse-the-demo.md).
 
 1. **"Why is my bill higher than last month?"**: the happy path. Point at the intent, the retrieved passage and
    the confidence score. "The bot only answers from approved content; that is what keeps it from making up prices."
@@ -21,7 +22,8 @@ are the sensitive ones). Rehearse with the key you will demo with, or demo offli
    conversation. This is one line in the code, so it's a business decision, not an IT project."
 5. **"Write me a poem about the sea"**: guardrail. The bot stays on topic without escalating.
 6. **"Do you sell refurbished iPhones with a trade-in?"**: not in the knowledge base, so the bot hands over instead
-   of guessing. No passage clears the threshold, so the panel shows the route and the handover reason.
+   of guessing. Offline no passage clears the threshold (reason "Low confidence"); with a key the model answers
+   `NOT_IN_KB` (reason "Answer not supported by the knowledge base"). Either way the panel shows the route and the reason.
 7. **KPIs tab** (click "Run sample conversations" first): containment rate, handover reasons, containment per intent.
    Containment counts conversations answered from the knowledge base; greetings and refusals are left out.
    "Low-confidence handovers are my content backlog. Sensitive handovers should stay. That split is how I'd

@@ -3,6 +3,8 @@
 This is a demo case: a small, fictional customer-service chatbot built to show how routing, guardrails,
 grounded answers and human handover fit together. Issues and pull requests are welcome.
 
+Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Set up
 
 ```bash

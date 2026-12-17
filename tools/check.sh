@@ -1,7 +1,7 @@
 #!/bin/sh
 # The check command: local and CI run this same file. The last stdout line is exactly `PASS` or `FAIL <step>`.
 # Steps: lint (ruff), test (pytest, offline, coverage gate), audit (pip-audit on the pinned runtime packages).
-# Secret scanning (gitleaks) and the Sonar quality gate run as separate CI jobs; they need the full git history
+# Secret scanning (gitleaks) runs as a separate CI job and the Sonar quality gate runs in Woodpecker; they need the full git history
 # and a token. A missing tool fails its step.
 set -u
 cd "$(dirname "$0")/.." || { echo "FAIL setup"; exit 1; }

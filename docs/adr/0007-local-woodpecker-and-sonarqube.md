@@ -16,11 +16,15 @@ One pipeline definition per CI system with the steps in `tools/check.sh`; a sing
 ## Decision outcome
 
 `.woodpecker.yml` next to `.github/workflows/ci.yml`. Both call `sh tools/check.sh`, so lint, tests, coverage gate and
-audit have one source. Only the wiring differs: the secret scan and the Sonar step exist in both files. The project key
-comes from the CI (repository name locally, the SonarCloud key on GitHub); shared Sonar settings live in
+audit have one source. Only the wiring differs: the secret scan exists in both files; the Sonar step runs only in Woodpecker. The project key
+comes from the CI (the repository name); shared Sonar settings live in
 `sonar-project.properties`.
 
 ## Consequences
 
 Two pipeline files to keep in step; a change to the steps in `tools/check.sh` applies to both. The Woodpecker secrets
 `sonar_host_url` and `sonar_token` reach only the Sonar step, on `main`.
+
+## Update 2026-12-17
+
+SonarCloud was dropped (supersedes ADR-0006): the Sonar step was removed from GitHub Actions, which now runs Ruff, tests, audit and gitleaks. The quality gate runs only on the local SonarQube through Woodpecker.

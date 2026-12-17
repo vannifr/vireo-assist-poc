@@ -10,13 +10,13 @@ The repository should show a professional quality bar without custom tooling.
 
 ## Considered options
 
-- pytest with coverage, Ruff, pip-audit, gitleaks, Sonar, run through one thin check command
+- pytest with coverage, Ruff, pip-audit, gitleaks, run through one thin check command
 - Several custom scripts
 - No automated checks
 
 ## Decision outcome
 
-Established tools only: pytest and pytest-cov (offline tests, coverage gate), Ruff (lint), pip-audit (dependency audit), gitleaks (secret scan over history) and Sonar (quality gate, see ADR-0006 and ADR-0007). `tools/check.sh` only calls them in order and ends in `PASS` or `FAIL <step>`; GitHub Actions and Woodpecker both run it.
+Established tools only: pytest and pytest-cov (offline tests, coverage gate), Ruff (lint), pip-audit (dependency audit), gitleaks (secret scan over history); the local SonarQube quality gate is in ADR-0007. `tools/check.sh` only calls them in order and ends in `PASS` or `FAIL <step>`; GitHub Actions and Woodpecker both run it.
 
 ## Consequences
 

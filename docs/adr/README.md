@@ -9,7 +9,7 @@ Format: [MADR](https://adr.github.io/madr/). Newest last.
 | [0003](0003-llm-failure-falls-back-offline.md) | An LLM failure falls back to the offline rules | accepted |
 | [0004](0004-dotenv-overrides-shell.md) | .env overrides variables exported in the shell | accepted |
 | [0005](0005-mit-license.md) | License the repository under MIT | accepted |
-| [0006](0006-sonarcloud-quality-gate.md) | Use SonarCloud for the quality gate next to Ruff | accepted |
+| [0006](0006-sonarcloud-quality-gate.md) | Use SonarCloud for the quality gate next to Ruff | superseded by 0007 |
 | [0007](0007-local-woodpecker-and-sonarqube.md) | Run a local Woodpecker pipeline with a local SonarQube next to GitHub Actions | accepted |
 | [0008](0008-langgraph-flow.md) | Use LangGraph for the conversation flow | accepted |
 | [0009](0009-streamlit-ui.md) | Use Streamlit for the user interface | accepted |

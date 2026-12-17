@@ -26,6 +26,5 @@ SonarQube quality gate against a SonarQube server of your own.
 A push to `main` starts a pipeline. Follow it with `woodpecker-cli pipeline ls <owner>/vireo-assist-poc` and
 `woodpecker-cli pipeline ps <owner>/vireo-assist-poc <number>`. The Sonar project key is the repository name.
 
-The project settings shared with GitHub Actions are in `sonar-project.properties`; GitHub Actions passes its own
-project key and organisation (SonarCloud) on the command line, see [ADR-0006](../adr/0006-sonarcloud-quality-gate.md)
-and [ADR-0007](../adr/0007-local-woodpecker-and-sonarqube.md).
+The project settings shared with GitHub Actions are in `sonar-project.properties`; GitHub Actions does not run Sonar (see
+[ADR-0007](../adr/0007-local-woodpecker-and-sonarqube.md)).

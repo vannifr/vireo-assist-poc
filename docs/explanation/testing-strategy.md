@@ -21,7 +21,7 @@
 | Lint | Ruff | `tools/check.sh` |
 | Dependency audit | pip-audit | `tools/check.sh`, weekly in CI |
 | Secret scan | gitleaks | CI job |
-| Maintainability, security hotspots, coverage on new code | Sonar quality gate | CI, see [ADR-0006](../adr/0006-sonarcloud-quality-gate.md) and [ADR-0007](../adr/0007-local-woodpecker-and-sonarqube.md) |
+| Maintainability, security hotspots, coverage on new code | Sonar quality gate | Local Woodpecker, see [ADR-0007](../adr/0007-local-woodpecker-and-sonarqube.md) |
 | Real model behaviour | manual rehearsal | [Rehearse the demo](../how-to/rehearse-the-demo.md) |
 
 ## What is not covered

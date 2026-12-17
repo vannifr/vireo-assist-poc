@@ -1,5 +1,9 @@
 # Vireo Customer Assist: GenAI chatbot POC
 
+[![ci](https://github.com/vannifr/vireo-assist-poc/actions/workflows/ci.yml/badge.svg)](https://github.com/vannifr/vireo-assist-poc/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)
+
 A small proof of concept of a GenAI customer-service chatbot for a **fictional** telecom operator, Vireo.
 It is built with **LangGraph** (the agent/flow framework from the LangChain team) and **Streamlit**.
 
@@ -17,9 +21,12 @@ It shows the four things a chat team cares about:
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt                         # exact versions; add -r requirements-dev.txt for the tests
-cp .env.example .env                                    # add an Anthropic or OpenAI key (optional)
-streamlit run streamlit_app.py
+streamlit run streamlit_app.py                          # offline demo mode, no key needed
 ```
+
+To use an LLM, create a `.env` file (gitignored) with `ANTHROPIC_API_KEY=...` or `OPENAI_API_KEY=...`; see
+[Run with an LLM key](docs/how-to/run-with-an-llm-key.md). For a reproducible install with hashes use
+`pip install --require-hashes -r requirements.lock`.
 
 Tested with Python 3.14.
 
@@ -50,6 +57,7 @@ Other commands:
 ```bash
 python simulate.py --reset   # run 18 scripted conversations (scenarios.yaml) and print the KPIs
 python -m pytest -q          # offline tests: rules, scenarios, KPIs, UI smoke; LLM path with a stub model
+sh tools/check.sh            # what CI runs: lint, tests with coverage gate, dependency audit; ends in PASS or FAIL <step>
 ```
 
 ## How it works
@@ -93,5 +101,11 @@ separately and do not raise containment.
   no personal data in prompts without a legal basis (GDPR), red-team testing, answer evaluation sets per intent.
 - **Actions**: authenticated tools (check outage at my address, invoice lookup, book a technician) are the next
   step from answering to resolving.
+
+## Documentation and project files
+
+- [docs/](docs/README.md): tutorial, how-tos, reference and explanation, plus the [decision records](docs/adr/README.md)
+  and the [review](docs/review/README.md) that shaped the current code.
+- [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [BACKLOG.md](BACKLOG.md), [LICENSE](LICENSE) (MIT).
 
 All brand names, prices and policies in this POC are invented.

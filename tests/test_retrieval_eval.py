@@ -2,7 +2,7 @@
 
 The limits are the values measured on 2026-12-17 with threshold 0.12 and act as a ratchet: a change
 to the threshold, the vectoriser or the knowledge base that makes retrieval worse fails here.
-The false-answer limit is a recorded baseline, not an accepted target (see REVIEW_REPORT.yaml CR-015).
+The false-answer limit is a recorded baseline, not an accepted target (see docs/review/REVIEW_REPORT.yaml CR-015).
 """
 from pathlib import Path
 

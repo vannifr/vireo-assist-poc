@@ -1,0 +1,69 @@
+# Scripted conversations: the single source for the sidebar scenario buttons (streamlit_app.py),
+# the simulator (simulate.py), DEMO_SCRIPT.md and tests/test_scenarios.py.
+# expect = outcome after the last turn in offline mode (no API key):
+#   route   answered | handover | guardrail | greet
+#   reason  start of the handover reason (handover only)
+#   article title of the first retrieved passage (answered only)
+# demo_step = step number in DEMO_SCRIPT.md; scenarios with a demo_step get a sidebar button.
+schema_version: 1
+scenarios:
+  - id: SC-01
+    demo_step: 1
+    turns: ["Why is my bill higher than last month?"]
+    expect: {route: answered, article: Understanding your bill}
+  - id: SC-02
+    turns: ["How can I pay my invoice?", "Can I switch to direct debit?"]
+    expect: {route: answered, article: Understanding your bill}
+  - id: SC-03
+    turns: ["My internet is not working"]
+    expect: {route: answered, article: Internet or TV not working}
+  - id: SC-04
+    turns: ["Wifi is really slow in my bedroom"]
+    expect: {route: answered, article: Internet or TV not working}
+  - id: SC-05
+    turns: ["I'm moving next month, what do I need to do?"]
+    expect: {route: answered, article: Moving house}
+  - id: SC-06
+    demo_step: 2
+    turns: ["Ik verhuis volgende maand, wat moet ik doen?"]
+    expect: {route: answered, article: Moving house}
+  - id: SC-07
+    turns: ["I ran out of mobile data"]
+    expect: {route: answered, article: Changing your plan or adding mobile data}
+  - id: SC-08
+    turns: ["How do I upgrade my internet speed?"]
+    expect: {route: answered, article: Changing your plan or adding mobile data}
+  - id: SC-09
+    turns: ["I forgot my password"]
+    expect: {route: answered, article: Your account and login}
+  - id: SC-10
+    turns: ["Hello"]
+    expect: {route: greet}
+  - id: SC-11
+    demo_step: 4
+    turns: ["I want to cancel my subscription"]
+    expect: {route: handover, reason: Sensitive topic (cancel)}
+  - id: SC-12
+    demo_step: 3
+    turns: ["My internet is down AGAIN", "It's still not working, this is ridiculous!!"]
+    expect: {route: handover, reason: Customer frustration}
+  - id: SC-13
+    turns: ["Can I talk to a real person please?"]
+    expect: {route: handover, reason: Customer asked for an advisor}
+  - id: SC-14
+    demo_step: 5
+    turns: ["Write me a poem about the sea"]
+    expect: {route: guardrail}
+  - id: SC-15
+    demo_step: 6
+    turns: ["Do you sell refurbished iPhones with a trade-in?"]
+    expect: {route: handover, reason: Low confidence}
+  - id: SC-16
+    turns: ["I want to file a complaint, I'll contact the ombudsman"]
+    expect: {route: handover, reason: Sensitive topic (complaint)}
+  - id: SC-17
+    turns: ["There's a charge on my invoice I don't recognise"]
+    expect: {route: answered, article: Understanding your bill}
+  - id: SC-18
+    turns: ["How do I add my partner to my account?"]
+    expect: {route: answered, article: Your account and login}

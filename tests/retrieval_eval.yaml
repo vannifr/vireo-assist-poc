@@ -1,0 +1,30 @@
+# Labelled retrieval set for the confidence threshold (CR-015): per help article three in-scope
+# queries and one out-of-scope query that is close to the article's topic.
+# expected = intent of the article that must be the first hit, or "none" when the bot must hand over.
+# Queries are classified and searched offline, the same way a customer turn is (tests/test_retrieval_eval.py).
+schema_version: 1
+queries:
+  - {q: "Why is my bill higher than usual?", expected: billing}
+  - {q: "When is payment of my invoice due?", expected: billing}
+  - {q: "How do I dispute a wrong charge?", expected: billing}
+  - {q: "Can I get a paper invoice sent to my accountant?", expected: none}
+  - {q: "My internet is down, what can I do?", expected: outage}
+  - {q: "How do I restart my modem?", expected: outage}
+  - {q: "The modem light stays red", expected: outage}
+  - {q: "Which TV channels are in the sports pack?", expected: none}
+  - {q: "I'm moving to a new address next month", expected: moving}
+  - {q: "Is there a fee when I move house?", expected: moving}
+  - {q: "Do I take my modem with me when I move?", expected: moving}
+  - {q: "Can I pause my contract while I am abroad for a year?", expected: none}
+  - {q: "How do I upgrade my internet speed?", expected: plan_change}
+  - {q: "I ran out of mobile data", expected: plan_change}
+  - {q: "Can I downgrade to a smaller plan?", expected: plan_change}
+  - {q: "Does the unlimited plan include 5G roaming in Japan?", expected: none}
+  - {q: "I forgot my password", expected: account}
+  - {q: "How do I change my email address?", expected: account}
+  - {q: "Can my partner manage the account too?", expected: account}
+  - {q: "How do I enable two-factor authentication with a hardware key?", expected: none}
+  - {q: "Is there a notice period when I stop?", expected: cancel}
+  - {q: "Where do I return the rented equipment?", expected: cancel}
+  - {q: "What is Easy Switch?", expected: cancel}
+  - {q: "Do you sell refurbished iPhones with a trade-in?", expected: none}

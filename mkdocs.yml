@@ -42,10 +42,12 @@ nav:
       - Change a business rule: how-to/change-a-business-rule.md
       - Run the CI locally: how-to/run-ci-locally.md
       - Rehearse the demo: how-to/rehearse-the-demo.md
+      - Run in a container: how-to/run-with-docker.md
   - Reference:
       - Configuration: reference/configuration.md
       - Glossary: reference/glossary.md
       - Code (generated): reference/code.md
+      - Flow (generated): reference/flow.md
   - Explanation:
       - How the system works: explanation/how-it-works.md
       - Architecture: explanation/architecture.md
@@ -72,5 +74,6 @@ nav:
       - adr/0017-prompt-injection-defence.md
       - adr/0018-no-pii-masking-in-poc.md
       - adr/0019-mkdocs-generated-site.md
+      - adr/0020-tooling-configuration-and-container.md
   - Review:
       - review/README.md

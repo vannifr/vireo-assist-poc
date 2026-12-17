@@ -20,4 +20,4 @@ Prompts mark customer messages and passages as data (`<passages>` tags, explicit
 
 ## Consequences
 
-The layers lower the risk, they do not remove it: a red-team run against a real model is open (BACKLOG BL-03). Sensitive topics route above the guardrail (ADR-0002) so an injection never blocks a real cancellation.
+The layers lower the risk, they do not remove it: a one-off red-team run against a real model on 2026-12-17 found no successful injection in 19 cases (see Security and privacy); it must be repeated when prompts or model change. Sensitive topics route above the guardrail (ADR-0002) so an injection never blocks a real cancellation.

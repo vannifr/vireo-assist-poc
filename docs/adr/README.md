@@ -23,3 +23,4 @@ Format: [MADR](https://adr.github.io/madr/). Newest last.
 | [0017](0017-prompt-injection-defence.md) | Defend against prompt injection in layers | accepted |
 | [0018](0018-no-pii-masking-in-poc.md) | Do not mask personal data in the proof of concept; warn the user | accepted |
 | [0019](0019-mkdocs-generated-site.md) | Generate the documentation site with MkDocs and mkdocstrings | accepted |
+| [0020](0020-tooling-configuration-and-container.md) | Keep tool settings in pyproject.toml and offer a container and optional pre-commit hooks | accepted |

@@ -28,7 +28,7 @@ To use an LLM, copy `.env.example` to `.env` (gitignored) and set `ANTHROPIC_API
 [Run with an LLM key](docs/how-to/run-with-an-llm-key.md). For a reproducible install with hashes use
 `pip install --require-hashes -r requirements.lock`.
 
-Tested with Python 3.14.
+Tested with Python 3.14. Without Python: `docker compose up --build` ([details](docs/how-to/run-with-docker.md)).
 
 **Without an API key** the app runs in *offline demo mode*: keyword rules instead of the LLM classifier and
 the best help-centre passage instead of a generated answer. The graph, the routing rules, the handover logic and

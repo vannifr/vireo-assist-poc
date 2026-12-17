@@ -7,16 +7,13 @@ Open work, one line per item, each with an id. Source of the items: `docs/review
 
 ## Next
 
-- [BL-01] Switch `with_structured_output` to `method="json_schema"` and verify with one real call (review F-002); the current default logs a langchain-anthropic warning.
-- [BL-02] Calibrate `CONFIDENCE_THRESHOLD` against `tests/retrieval_eval.yaml`: 3 of 6 near-topic out-of-scope questions are still answered offline (CR-015).
-- [BL-03] Red-team run of the prompt-injection cases against a real model (CR-011).
+- [BL-02] Do not tune `CONFIDENCE_THRESHOLD` on the 24-query set alone: in-scope top scores run from 0.16 to 0.48 and out-of-scope from 0.00 to 0.18, so a threshold of about 0.155 would separate them with a margin of 0.007 (overfit). Grow the labelled set (more than 100 queries) first, then recalibrate (CR-015).
 
 ## Blocked
 
 
 ## Planned
 
-- [BL-05] Generate the Flow tab and the README diagram from the graph instead of a hand-drawn copy (CR-008).
 - [BL-06] Escape or sanitise markdown rendered from customer text in the chat UI (CR-023).
 - [BL-07] Replace `MemorySaver` and the JSON log with a persistent store when more than one process is needed (CR-032, CR-019).
 
@@ -26,4 +23,3 @@ Open work, one line per item, each with an id. Source of the items: `docs/review
 - [BL-09] Authenticated actions (outage check at an address, invoice lookup, booking a technician).
 
 ## Blocked (owner)
-

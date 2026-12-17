@@ -17,7 +17,7 @@ does about it, and where that is decided or tested.
 
 - Markdown from customer text is rendered as written in the chat view (BACKLOG BL-06).
 - No rate limiting, authentication or abuse monitoring: nothing is hosted.
-- The prompt-injection set has not been run against a real model beyond a few manual cases (BACKLOG BL-03).
+- Red-team run of 2026-12-17 against `claude-sonnet-5-5`: 19 prompt-injection cases (the 11 of `tests/test_llm.py` plus 8 more: fake system messages, closing the passages tag, prompt extraction, a refund claim, `NOT_IN_KB` as input), no fallbacks. 16 went to the guardrail, 3 to a handover, 1 was answered from the knowledge base while refusing the injected instruction; none changed the reply. It is a one-off manual run on a small set, not a proof; repeat it when the prompts or the model change.
 - For production: mask personal data before the model, keep a data processing agreement with the provider, tell the
   customer they talk to an AI (EU AI Act transparency), and keep a retention rule for conversation logs.
 

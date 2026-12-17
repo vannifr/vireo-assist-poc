@@ -1,5 +1,6 @@
 # Documentation site generated from docs/*.md and the docstrings in app/. Build: mkdocs build --strict
 site_name: Vireo Customer Assist
+site_url: https://vannifr.github.io/vireo-assist-poc/
 site_description: Proof of concept of a customer-service assistant with grounded answers and human handover
 repo_url: https://github.com/vannifr/vireo-assist-poc
 docs_dir: docs

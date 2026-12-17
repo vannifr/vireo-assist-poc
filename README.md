@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)
 
+**Documentation:** https://vannifr.github.io/vireo-assist-poc/
+
 A small proof of concept of a GenAI customer-service chatbot for a **fictional** telecom operator, Vireo.
 It is built with **LangGraph** (the agent/flow framework from the LangChain team) and **Streamlit**.
 

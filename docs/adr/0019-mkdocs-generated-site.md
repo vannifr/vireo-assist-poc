@@ -21,11 +21,11 @@ MkDocs with Material and mkdocstrings. The navigation is `mkdocs.yml`; `docs/ref
 and mkdocstrings renders their docstrings, so the code reference has one source (the code). `mkdocs build --strict`
 runs as the `docs` job in GitHub Actions: a broken link or an unresolvable code reference fails the build. The tools
 are pinned in `requirements-docs.txt` and locked with hashes in `requirements-docs.lock`, separate from the application
-lock so the runtime and test installs stay small. The built site (`site/`) is gitignored and not published.
+lock so the runtime and test installs stay small. The built site (`site/`) is gitignored; the `pages` workflow publishes it to GitHub Pages on every change to the docs.
 
 ## Consequences
 
 Links from `docs/` to files outside it (README, SECURITY, DEMO_SCRIPT, BACKLOG) are absolute GitHub URLs, because the
 site only contains `docs/`. Material for MkDocs reaches end of life on 2027-05-05 (critical fixes only until then); its
 maintained successor is Zensical, which reads the same `mkdocs.yml`. Switching is a dependency change, not a rewrite.
-Publishing the site (for example GitHub Pages) waits until the repository is public.
+The repository is public, so the site is published at https://vannifr.github.io/vireo-assist-poc/.

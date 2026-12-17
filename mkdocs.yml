@@ -19,6 +19,11 @@ plugins:
             show_root_heading: true
 markdown_extensions:
   - admonition
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - tables
   - toc:
       permalink: true
@@ -42,6 +47,7 @@ nav:
       - Glossary: reference/glossary.md
       - Code (generated): reference/code.md
   - Explanation:
+      - How the system works: explanation/how-it-works.md
       - Architecture: explanation/architecture.md
       - Security and privacy: explanation/security-and-privacy.md
       - Testing strategy: explanation/testing-strategy.md

@@ -2,7 +2,7 @@
 
 Vireo Customer Assist answers routine customer questions from approved help-centre content and hands over to a
 person when it should not answer. It is a LangGraph state machine: one node per decision, one routing function
-per edge. The flow diagram is in the [README](https://github.com/vannifr/vireo-assist-poc/blob/main/README.md#how-it-works).
+per edge. The functional and technical walkthrough with diagrams is in [How the system works](how-it-works.md); a short flow diagram is in the [README](https://github.com/vannifr/vireo-assist-poc/blob/main/README.md#how-it-works).
 
 ## Why these choices
 

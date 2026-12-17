@@ -35,8 +35,9 @@ class StubLLM:
     def __init__(self, reply="stub answer", classification=None):
         self.reply, self.classification, self.calls = reply, classification, []
 
-    def with_structured_output(self, schema):
+    def with_structured_output(self, schema, method=None):
         outer = self
+        outer.structured_method = method
 
         class Runner:
             def invoke(self, messages):

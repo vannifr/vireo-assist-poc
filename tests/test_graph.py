@@ -69,7 +69,7 @@ class StubLLM:
     def __init__(self, reply):
         self.reply = reply
 
-    def with_structured_output(self, schema):
+    def with_structured_output(self, schema, method=None):
         class Runner:
             def invoke(self, messages):
                 return Classification(intent="moving", sentiment="neutral", wants_human=False,

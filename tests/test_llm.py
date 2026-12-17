@@ -177,3 +177,10 @@ def test_stub_classification_is_used_when_healthy(thread):
     assert s["handover_reason"] == "Customer asked for an advisor"
     assert s["agent_summary"] == "summary"
     assert s["llm_fallback"] is None
+
+
+def test_classification_uses_json_schema_structured_output(bot, thread):
+    """BL-01: forced tool calling logs a langchain-anthropic warning; the schema method was verified with a real call."""
+    stub = StubLLM()
+    Assistant(stub).chat(thread, "Why is my bill higher than last month?")
+    assert stub.structured_method == "json_schema"

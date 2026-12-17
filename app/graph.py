@@ -221,7 +221,7 @@ class Assistant:
     def _classify_with_llm(self, messages: list[BaseMessage]) -> tuple[Classification | None, str | None]:
         """One structured LLM call; returns (classification, None) or (None, cause of the fallback)."""
         try:
-            c = self.llm.with_structured_output(Classification).invoke([SystemMessage(CLASSIFY_PROMPT), *messages[-6:]])
+            c = self.llm.with_structured_output(Classification, method="json_schema").invoke([SystemMessage(CLASSIFY_PROMPT), *messages[-6:]])
         except Exception as exc:  # noqa: BLE001 - any provider failure degrades to the offline rule
             return None, f"classify: {type(exc).__name__}"
         if not isinstance(c, Classification):
@@ -353,4 +353,3 @@ class Assistant:
 
     def mermaid(self) -> str:
         return self.graph.get_graph().draw_mermaid()
-

@@ -1,7 +1,25 @@
 # Changelog
 
 All notable changes, generated from Conventional Commits by git-cliff. Versions follow SemVer.
+## v0.1.1 - 2026-12-17
+
+### Build and dependencies
+- **deps:** Bump actions/checkout from 4.4.0 to 7.0.1 (#3)
+- **deps:** Bump gitleaks/gitleaks-action from 2.3.9 to 3.0.0 (#2)
+- **deps:** Bump actions/upload-artifact from 4.6.2 to 7.0.2 (#4)
+- **deps:** Bump actions/setup-python from 5.6.0 to 7.1.0 (#5)
+
+### CI
+- Publish the documentation site on GitHub Pages; branch protection is on
+- Give the secret-scan job read access to pull requests so Dependabot pull requests pass
+
+### Documentation
+- **backlog:** Record branch protection, Pages and the Python 3.15 image bump as blocked
+
 ## v0.1.0 - 2026-12-17
+
+### Build and dependencies
+- Tool settings in pyproject.toml, optional pre-commit hooks, demo container built in CI
 
 ### CI
 - Run tools/check.sh from a hashed lockfile and add a token-gated Sonar quality gate
@@ -13,6 +31,7 @@ All notable changes, generated from Conventional Commits by git-cliff. Versions 
 - Add repository standard files (licence, contributing, security, agent rules, backlog, editorconfig, dependabot)
 - Add code of conduct and issue and pull request templates
 - Configure git-cliff for the changelog
+- **release:** Changelog for v0.1.0
 
 ### Documentation
 - Add Diataxis documentation, MADR decision records and review note; move review files to docs/review
@@ -35,5 +54,3 @@ All notable changes, generated from Conventional Commits by git-cliff. Versions 
 - Split composite assertions and unify assertion order (Sonar S9073, S3415)
 - Keep the Flow tab and the generated flow page in sync with the graph (BL-05)
 
-### Build
-- Tool settings in pyproject.toml, optional pre-commit hooks, demo container built in CI

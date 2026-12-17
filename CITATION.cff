@@ -6,6 +6,6 @@ authors:
   - name: "vannifr"
 repository-code: "https://github.com/vannifr/vireo-assist-poc"
 license: MIT
-version: 0.1.0
+version: 0.1.1
 date-released: "2026-12-17"
 keywords: [chatbot, langgraph, rag, guardrails, human-handover]

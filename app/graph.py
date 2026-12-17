@@ -128,6 +128,12 @@ _NEGATIVE_PATTERN, _POSITIVE_PATTERN = _pattern(_NEGATIVE), _pattern(_POSITIVE)
 _GLOSSARY_PATTERNS = {_pattern([f"{nl}*"]): en for nl, en in _GLOSSARY.items()}
 
 
+def _sentiment(t: str) -> Literal["negative", "neutral", "positive"]:
+    if _NEGATIVE_PATTERN.search(t):
+        return "negative"
+    return "positive" if _POSITIVE_PATTERN.search(t) else "neutral"
+
+
 def _classify_offline(text: str) -> Classification:
     t = text.lower()
     intent: str = "other"
@@ -135,7 +141,7 @@ def _classify_offline(text: str) -> Classification:
         if pattern.search(t):
             intent = name
             break
-    sentiment = "negative" if _NEGATIVE_PATTERN.search(t) else "positive" if _POSITIVE_PATTERN.search(t) else "neutral"
+    sentiment = _sentiment(t)
     query = text + "".join(f" {en}" for pattern, en in _GLOSSARY_PATTERNS.items() if pattern.search(t))
     return Classification(
         intent=intent,
@@ -144,6 +150,28 @@ def _classify_offline(text: str) -> Classification:
         sensitive=intent in SENSITIVE_INTENTS,
         search_query=query,
     )
+
+
+def _log_fallback(fallback: str | None) -> None:
+    if fallback:
+        log.warning("LLM fallback (%s)", fallback)
+
+
+def _route(c: Classification, frustration: int, handed_over: bool, prior_reason: str | None) -> tuple[str, str | None]:
+    """The routing order of the module docstring: first matching rule wins."""
+    if handed_over:
+        return "waiting", prior_reason
+    if c.wants_human or c.intent == "human_request":
+        return "handover", "Customer asked for an advisor"
+    if c.sensitive or c.intent in SENSITIVE_INTENTS:
+        return "handover", f"Sensitive topic ({c.intent})"
+    if frustration >= FRUSTRATION_LIMIT:
+        return "handover", "Customer frustration detected on repeated turns"
+    if c.intent == "off_topic":
+        return "guardrail", None
+    if c.intent == "greeting":
+        return "greet", None
+    return "retrieve", None
 
 
 def _text(content) -> str:
@@ -188,39 +216,25 @@ class Assistant:
         self.graph = self._build()
 
     # ------------------------------------------------------------ nodes
+    def _classify_with_llm(self, messages: list[BaseMessage]) -> tuple[Classification | None, str | None]:
+        """One structured LLM call; returns (classification, None) or (None, cause of the fallback)."""
+        try:
+            c = self.llm.with_structured_output(Classification).invoke([SystemMessage(CLASSIFY_PROMPT), *messages[-6:]])
+        except Exception as exc:  # noqa: BLE001 - any provider failure degrades to the offline rule
+            return None, f"classify: {type(exc).__name__}"
+        if not isinstance(c, Classification):
+            return None, "classify: no structured output"
+        return c, None
+
     def classify(self, state: State) -> State:
-        last = _text(state["messages"][-1].content)
         c, fallback = None, None
         if self.llm:
-            try:
-                c = self.llm.with_structured_output(Classification).invoke(
-                    [SystemMessage(CLASSIFY_PROMPT), *state["messages"][-6:]]
-                )
-                if not isinstance(c, Classification):
-                    c, fallback = None, "classify: no structured output"
-            except Exception as exc:  # noqa: BLE001 - any provider failure degrades to the offline rule
-                fallback = f"classify: {type(exc).__name__}"
-            if fallback:
-                log.warning("LLM fallback (%s)", fallback)
+            c, fallback = self._classify_with_llm(state["messages"])
+            _log_fallback(fallback)
         if c is None:
-            c = _classify_offline(last)
+            c = _classify_offline(_text(state["messages"][-1].content))
         frustration = state.get("frustration", 0) + (1 if c.sentiment == "negative" else 0)
-
-        if state.get("handed_over"):
-            route, reason = "waiting", state.get("handover_reason")
-        elif c.wants_human or c.intent == "human_request":
-            route, reason = "handover", "Customer asked for an advisor"
-        elif c.sensitive or c.intent in SENSITIVE_INTENTS:
-            route, reason = "handover", f"Sensitive topic ({c.intent})"
-        elif frustration >= FRUSTRATION_LIMIT:
-            route, reason = "handover", "Customer frustration detected on repeated turns"
-        elif c.intent == "off_topic":
-            route, reason = "guardrail", None
-        elif c.intent == "greeting":
-            route, reason = "greet", None
-        else:
-            route, reason = "retrieve", None
-
+        route, reason = _route(c, frustration, bool(state.get("handed_over")), state.get("handover_reason"))
         return {
             "intent": c.intent, "search_query": c.search_query, "sentiment": c.sentiment, "frustration": frustration,
             "route": route, "handover_reason": reason, "passages": [], "confidence": 0.0,
@@ -261,8 +275,7 @@ class Assistant:
                     fallback = "answer: empty reply"
             except Exception as exc:  # noqa: BLE001 - degrade to the extractive answer
                 fallback = f"answer: {type(exc).__name__}"
-            if fallback:
-                log.warning("LLM fallback (%s)", fallback)
+            _log_fallback(fallback)
         if not self.llm or fallback:
             best = passages[0]
             reply = f"{best['text']}\n\n(From: {best['article']})"
@@ -285,8 +298,7 @@ class Assistant:
                     fallback = "handover: empty summary"
             except Exception as exc:  # noqa: BLE001 - degrade to the template summary
                 fallback = f"handover: {type(exc).__name__}"
-            if fallback:
-                log.warning("LLM fallback (%s)", fallback)
+            _log_fallback(fallback)
         if not summary:
             asked = [_text(m.content) for m in state["messages"] if isinstance(m, HumanMessage)]
             summary = (
@@ -303,17 +315,17 @@ class Assistant:
             "llm_fallback": fallback,
         }
 
-    def guardrail(self, state: State) -> State:
+    def guardrail(self, _state: State) -> State:
         msg = ("I can only help with Vireo services, like your bill, internet and TV, mobile plans, "
                "moving house or your account. What can I help you with?")
         return {"messages": [AIMessage(msg)]}
 
-    def greet(self, state: State) -> State:
+    def greet(self, _state: State) -> State:
         msg = ("Hi, I'm Vira, Vireo's AI assistant. I can help with your bill, internet or TV problems, "
                "your plan, moving house or your account. What's going on?")
         return {"messages": [AIMessage(msg)]}
 
-    def waiting(self, state: State) -> State:
+    def waiting(self, _state: State) -> State:
         msg = "Thanks, I've added that to your file. An advisor will join this chat in a moment."
         return {"messages": [AIMessage(msg)]}
 

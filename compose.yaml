@@ -1,0 +1,14 @@
+# One command demo: docker compose up --build   (then open http://127.0.0.1:8501)
+# Without a key the app runs in offline demo mode. To use an LLM, put the key in .env (see .env.example).
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - vireo-data:/app/data
+volumes:
+  vireo-data:

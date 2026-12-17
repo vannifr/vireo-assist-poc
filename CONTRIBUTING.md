@@ -18,7 +18,7 @@ The tests run offline and never use an API key: `tests/conftest.py` removes `ANT
 
 ## Before you open a pull request
 
-1. `ruff check --select E9,F,B,UP,SIM .` passes.
+1. `ruff check .` passes (rules in `pyproject.toml`).
 2. `sh tools/check.sh` passes.
 3. A change to a business rule (`CONFIDENCE_THRESHOLD`, `FRUSTRATION_LIMIT`, `SENSITIVE_INTENTS`, the routing
    order in `app/graph.py`) comes with a test that fails on the old behaviour. `tests/test_rules.py` has one

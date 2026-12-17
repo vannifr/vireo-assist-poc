@@ -1,5 +1,6 @@
 #!/bin/sh
 # The check command: local and CI run this same file. The last stdout line is exactly `PASS` or `FAIL <step>`.
+# Settings (rules, coverage gate) live in pyproject.toml.
 # Steps: lint (ruff), test (pytest, offline, coverage gate), audit (pip-audit on the pinned runtime packages).
 # Secret scanning (gitleaks) runs as a separate CI job and the Sonar quality gate runs in Woodpecker; they need the full git history
 # and a token. A missing tool fails its step.
@@ -14,7 +15,7 @@ step() { # step <name> <command...>
 }
 
 unset ANTHROPIC_API_KEY OPENAI_API_KEY
-step lint  "${BIN}ruff" check --select E9,F,B,UP,SIM .
-step test  "${BIN}python" -m pytest -q --cov=app --cov=simulate --cov=streamlit_app --cov-branch --cov-report=xml --cov-fail-under=90
+step lint  "${BIN}ruff" check .
+step test  "${BIN}python" -m pytest -q --cov --cov-report=xml
 step audit "${BIN}pip-audit" -r requirements.txt
 echo PASS

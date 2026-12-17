@@ -1,6 +1,6 @@
 # How to run with an LLM key
 
-1. Create a file `.env` in the project root (it is gitignored) with one of:
+1. Copy `.env.example` to `.env` in the project root (it is gitignored) and set one of:
 
    ```
    ANTHROPIC_API_KEY=your-key

@@ -7,5 +7,4 @@ __pycache__/
 .coverage
 data/conversations.json
 .claude/
-.env.example
 coverage.xml

@@ -13,7 +13,6 @@ Open work, one line per item, each with an id. Source of the items: `docs/review
 
 ## Blocked
 
-- [BL-04] `.env.example` is not in the repository: the file on the owner's machine was never read by the agent. Owner confirms it holds placeholders only, or approves a replacement. {owner}
 
 ## Planned
 
@@ -28,4 +27,3 @@ Open work, one line per item, each with an id. Source of the items: `docs/review
 
 ## Blocked (owner)
 
-- [BL-10] GitHub Actions only: create the SonarCloud project (organisation `vannifr`, key `vannifr_vireo-assist-poc`, matching `sonar-project.properties`) and add the repository secret `SONAR_TOKEN`; until then that Sonar step is skipped. The local Woodpecker pipeline already runs Sonar against the local SonarQube. {owner; ADR-0006}

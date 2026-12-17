@@ -24,7 +24,7 @@ pip install -r requirements.txt                         # exact versions; add -r
 streamlit run streamlit_app.py                          # offline demo mode, no key needed
 ```
 
-To use an LLM, create a `.env` file (gitignored) with `ANTHROPIC_API_KEY=...` or `OPENAI_API_KEY=...`; see
+To use an LLM, copy `.env.example` to `.env` (gitignored) and set `ANTHROPIC_API_KEY=...` or `OPENAI_API_KEY=...`; see
 [Run with an LLM key](docs/how-to/run-with-an-llm-key.md). For a reproducible install with hashes use
 `pip install --require-hashes -r requirements.lock`.
 

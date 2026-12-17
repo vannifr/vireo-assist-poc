@@ -38,15 +38,19 @@ def test_greeting_and_guardrail_only_do_not_count_as_contained(bot, thread):
 def test_waiting_turns_add_no_intent(bot, thread):
     _play(bot, thread, ["Can I talk to a real person?", "my bill is wrong", "and my internet is down"])
     conv = json.loads(metrics.LOG.read_text())[thread]
-    assert conv["intents"] == [] and conv["turns"] == 3 and conv["handed_over"]
+    assert conv["intents"] == []
+    assert conv["turns"] == 3
+    assert conv["handed_over"]
 
 
 def test_kpis_filter_by_source(bot, thread):
     _play(bot, f"ui-{thread}", ["Why is my bill higher than last month?"])
     _play(bot, f"sim-{thread}", ["I want to cancel my subscription"])
-    assert metrics.kpis("ui")["containment_rate"] == 1.0 and metrics.kpis("ui")["conversations"] == 1
+    assert metrics.kpis("ui")["containment_rate"] == 1.0
+    assert metrics.kpis("ui")["conversations"] == 1
     assert metrics.kpis("sim")["handover_rate"] == 1.0
-    assert metrics.kpis()["conversations"] == 2 and metrics.kpis("other") == {"conversations": 0}
+    assert metrics.kpis()["conversations"] == 2
+    assert metrics.kpis("other") == {"conversations": 0}
 
 
 def test_empty_log_and_reset(bot, thread):

@@ -32,7 +32,8 @@ def test_demo_buttons_play_each_scenario_in_a_new_conversation():
     assert len(at.session_state.state["messages"]) == 4
     _button(at, "5.").click().run()  # the next button must not land in the handed-over conversation
     assert not at.exception
-    assert at.session_state.state["route"] == "guardrail" and not at.session_state.state.get("handed_over")
+    assert at.session_state.state["route"] == "guardrail"
+    assert not at.session_state.state.get("handed_over")
     _button(at, "1.").click().run()
     assert at.session_state.state["route"] == "answered"
     assert any("Retrieval confidence" in m.value for m in at.markdown)
@@ -45,4 +46,5 @@ def test_kpi_tab_after_sample_conversations():
     labels = {m.label: m.value for m in at.metric}
     routes = [sc["expect"]["route"] for sc in simulate.load_scenarios()]
     contained = routes.count("answered") / (routes.count("answered") + routes.count("handover"))
-    assert labels["Conversations"] == str(len(routes)) and labels["Containment rate"] == f"{contained:.0%}"
+    assert labels["Conversations"] == str(len(routes))
+    assert labels["Containment rate"] == f"{contained:.0%}"

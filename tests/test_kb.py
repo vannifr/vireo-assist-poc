@@ -47,8 +47,10 @@ QUERY, WRONG_INTENT = "about data", "billing"  # best raw passage is plan_change
 def test_boost_never_promotes_a_passage_below_the_threshold(bot):
     raw_best = bot.kb.search(QUERY, k=1)[0]
     boosted_everywhere = bot.kb.search(QUERY, k=1, intent=WRONG_INTENT)[0]
-    assert raw_best.intent == "plan_change" and raw_best.score >= CONFIDENCE_THRESHOLD
-    assert boosted_everywhere.intent == WRONG_INTENT and boosted_everywhere.score < CONFIDENCE_THRESHOLD  # the defect
+    assert raw_best.intent == "plan_change"
+    assert raw_best.score >= CONFIDENCE_THRESHOLD
+    assert boosted_everywhere.intent == WRONG_INTENT
+    assert boosted_everywhere.score < CONFIDENCE_THRESHOLD  # the defect
     first = bot.kb.search(QUERY, k=1, intent=WRONG_INTENT, min_score=CONFIDENCE_THRESHOLD)[0]
     assert (first.intent, first.score) == (raw_best.intent, raw_best.score)
 
@@ -64,7 +66,8 @@ def test_confidence_is_the_score_of_the_passage_answered_from(thread):
 
 def test_boost_still_prefers_the_classified_intent_among_qualifying_passages(bot):
     hits = bot.kb.search("refurbished iphone discount", k=2, intent="billing", min_score=CONFIDENCE_THRESHOLD)
-    assert hits[0].intent == "billing" and hits[0].score >= CONFIDENCE_THRESHOLD
+    assert hits[0].intent == "billing"
+    assert hits[0].score >= CONFIDENCE_THRESHOLD
     assert hits[0].score < hits[1].score  # reported score stays raw
 
 

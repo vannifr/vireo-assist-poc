@@ -64,7 +64,8 @@ def test_confidence_threshold_rule_is_load_bearing(bot, thread, monkeypatch):
 
 def test_confidence_threshold_boundary(bot, thread, monkeypatch):
     s = bot.chat(thread, "Why is my bill higher than last month?")
-    assert s["route"] == "answered" and s["confidence"] >= graph.CONFIDENCE_THRESHOLD
+    assert s["route"] == "answered"
+    assert s["confidence"] >= graph.CONFIDENCE_THRESHOLD
     monkeypatch.setattr(graph, "CONFIDENCE_THRESHOLD", s["confidence"] + 0.01)
     assert bot.chat(thread + "-m", "Why is my bill higher than last month?")["route"] == "handover"
 
@@ -78,10 +79,12 @@ def test_frustration_limit_rule_is_load_bearing(bot, thread, monkeypatch):
 
 
 def test_sensitive_intents_rule_is_load_bearing(bot, thread, monkeypatch):
-    assert {"cancel", "complaint"} == graph.SENSITIVE_INTENTS
+    sensitive_intents = graph.SENSITIVE_INTENTS
+    assert sensitive_intents == {"cancel", "complaint"}
     for i, text in enumerate(["I want to cancel my subscription", "I want to file a complaint"]):
         s = bot.chat(f"{thread}-{i}", text)
-        assert s["handed_over"] and s["handover_reason"].startswith("Sensitive topic")
+        assert s["handed_over"]
+        assert s["handover_reason"].startswith("Sensitive topic")
     monkeypatch.setattr(graph, "SENSITIVE_INTENTS", {"complaint"})
     s = bot.chat(thread + "-m", "I want to cancel my subscription")
     assert not (s.get("handover_reason") or "").startswith("Sensitive topic")
@@ -91,7 +94,8 @@ def test_waiting_rule_after_handover(bot, thread):
     bot.chat(thread, "Can I talk to a real person?")
     for text in ["Hello?", "Why is my bill higher than last month?", "Write me a poem"]:
         s = bot.chat(thread, text)
-        assert s["route"] == "waiting" and s["handed_over"]
+        assert s["route"] == "waiting"
+        assert s["handed_over"]
         assert "advisor will join" in s["messages"][-1].content
     # the same messages in a conversation that was not handed over take their normal routes
     assert bot.chat(thread + "-m", "Why is my bill higher than last month?")["route"] == "answered"
@@ -118,7 +122,8 @@ def test_topic_change_is_not_hijacked_by_previous_turn(bot, thread):
 def test_follow_up_keeps_context(bot, thread):
     bot.chat(thread, "How can I pay my invoice?")
     s = bot.chat(thread, "Can I switch to direct debit?")
-    assert s["route"] == "answered" and s["passages"][0]["article"] == "Understanding your bill"
+    assert s["route"] == "answered"
+    assert s["passages"][0]["article"] == "Understanding your bill"
 
 
 # ---------------------------------------------------------------- CR-022 no invented operational claims

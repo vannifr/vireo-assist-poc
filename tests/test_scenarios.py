@@ -18,7 +18,8 @@ def _check(scenario, state):
     expect = scenario["expect"]
     assert state["route"] == expect["route"]
     if expect["route"] == "handover":
-        assert state["handed_over"] and state["handover_reason"].startswith(expect["reason"])
+        assert state["handed_over"]
+        assert state["handover_reason"].startswith(expect["reason"])
         assert state["agent_summary"]
     else:
         assert not state.get("handed_over")
@@ -66,8 +67,10 @@ def test_simulator_fills_the_kpi_log(bot, capsys, monkeypatch):
     simulate.main()
     out = capsys.readouterr().out
     k = metrics.kpis("sim")
-    assert out.startswith("Offline demo mode") and ">> HANDOVER: Sensitive topic (cancel)" in out
-    assert k["conversations"] == len(SCENARIOS) and k["no_request"] == 2
+    assert out.startswith("Offline demo mode")
+    assert ">> HANDOVER: Sensitive topic (cancel)" in out
+    assert k["conversations"] == len(SCENARIOS)
+    assert k["no_request"] == 2
     handed = sum(s["expect"]["route"] == "handover" for s in SCENARIOS)
     answered = sum(s["expect"]["route"] == "answered" for s in SCENARIOS)
     assert k["containment_rate"] == round(answered / (answered + handed), 2)

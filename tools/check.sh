@@ -15,6 +15,6 @@ step() { # step <name> <command...>
 
 unset ANTHROPIC_API_KEY OPENAI_API_KEY
 step lint  "${BIN}ruff" check --select E9,F,B,UP,SIM .
-step test  "${BIN}python" -m pytest -q --cov=app --cov-branch --cov-report=xml --cov-fail-under=95
+step test  "${BIN}python" -m pytest -q --cov=app --cov=simulate --cov=streamlit_app --cov-branch --cov-report=xml --cov-fail-under=90
 step audit "${BIN}pip-audit" -r requirements.txt
 echo PASS

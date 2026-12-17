@@ -1,0 +1,50 @@
+# Local Woodpecker CI: the same steps as .github/workflows/ci.yml, plus the SonarQube quality gate of the local server.
+# - check:       lint, offline tests with coverage gate, dependency audit (tools/check.sh, same file as GitHub Actions).
+# - secret-scan: gitleaks over the whole history.
+# - sonarqube:   scanner against the local SonarQube; the quality gate blocks. Secrets sonar_host_url and sonar_token are
+#                global Woodpecker secrets; only this step gets them, it runs no repository code, and only on main.
+when:
+  - event: push
+    branch: main
+
+clone:
+  git:
+    image: docker.io/woodpeckerci/plugin-git:2.12.1
+    settings:
+      depth: 0
+      partial: false
+
+steps:
+  - name: check
+    image: docker.io/library/python:3.14-slim
+    commands:
+      - pip install --quiet --disable-pip-version-check --require-hashes -r requirements.lock
+      - sh tools/check.sh
+
+  - name: secret-scan
+    image: ghcr.io/gitleaks/gitleaks:v8.30.1
+    commands:
+      - git config --global --add safe.directory "$CI_WORKSPACE"
+      - gitleaks git --no-banner --redact --verbose .
+
+  - name: sonarqube
+    image: docker.io/sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0
+    environment:
+      SONAR_HOST_URL:
+        from_secret: sonar_host_url
+      SONAR_TOKEN:
+        from_secret: sonar_token
+    commands:
+      # When the gate fails, the log names the failed conditions and the open issues in new code (Web API of the server).
+      # The token reaches curl on standard input, never as an argument, and nothing prints it.
+      - |
+        set -o pipefail
+        sonar-scanner -Dsonar.projectKey="$CI_REPO_NAME" -Dsonar.qualitygate.wait=true && exit 0
+        rc=$?
+        for q in "qualitygates/project_status?projectKey=$CI_REPO_NAME" "issues/search?componentKeys=$CI_REPO_NAME&resolved=false&inNewCodePeriod=true&ps=100"; do
+          echo "== $q"; printf 'user = "%s:"\n' "$SONAR_TOKEN" | curl -sS --config - "$SONAR_HOST_URL/api/$q"; echo
+        done
+        exit $rc
+    when:
+      - event: push
+        branch: main
